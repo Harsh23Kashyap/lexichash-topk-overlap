@@ -1,0 +1,59 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv, uv.lock); no new build; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty temporary directory so no package __pycache__ is read, PYTHONNOUSERSITE=1, PYTHONHASHSEED=0",
+ "commands": [
+  "./environment/.venv/bin/python -B ./scripts/run_extension.py --one 2001",
+  "./environment/.venv/bin/python -B ./scripts/run_extension.py --one 2002",
+  "./environment/.venv/bin/python -B ./scripts/run_extension.py --one 2003",
+  "./environment/.venv/bin/python -B ./scripts/run_extension.py --one 2004",
+  "./environment/.venv/bin/python -B ./scripts/run_extension.py --one 2005",
+  "./environment/.venv/bin/python -B ./scripts/run_extension.py --one 2006",
+  "./environment/.venv/bin/python -B ./scripts/run_extension.py --one 2007",
+  "./environment/.venv/bin/python -B ./scripts/run_extension.py --one 2008"
+ ],
+ "output_dir": "results/rerun-1",
+ "compared": [
+  "datasets[seed].minhash_k12.auc_prc",
+  "datasets[seed].minhash_k12.auc_roc",
+  "datasets[seed].minhash_k16.auc_prc",
+  "datasets[seed].minhash_k16.auc_roc",
+  "datasets[seed].n_pairs",
+  "datasets[seed].n_pos",
+  "datasets[seed].seed",
+  "datasets[seed].top1.auc_prc",
+  "datasets[seed].top1.auc_roc",
+  "datasets[seed].top1.tie_rate_pos_neg",
+  "datasets[seed].top10.auc_prc",
+  "datasets[seed].top10.auc_roc",
+  "datasets[seed].top10.tie_rate_pos_neg",
+  "datasets[seed].top1_tb10.auc_prc",
+  "datasets[seed].top1_tb10.auc_roc"
+ ],
+ "excluded_fields": [
+  "seconds"
+ ],
+ "tolerances": {
+  "float fields": 1e-09,
+  "integer fields": "exact"
+ },
+ "methods_and_controls": [
+  "top1",
+  "top10",
+  "top1_tb10",
+  "minhash_k12",
+  "minhash_k16"
+ ],
+ "seeds": [
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008
+ ],
+ "bytecode_files_written": 0,
+ "matched": true,
+ "differences": []
+}

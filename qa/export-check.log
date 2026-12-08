@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/lexichash-seed-2001-top10-vs-top1.json"
+exit 0
+export check PASS
+

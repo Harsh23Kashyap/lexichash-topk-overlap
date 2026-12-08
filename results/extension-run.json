@@ -1,0 +1,21 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ../projects/lexichash-topk-overlap/environment/.venv/bin/python ../projects/lexichash-topk-overlap/scripts/run_extension.py; then environment/.venv/bin/python scripts/analyze.py from the package root",
+ "started": "2026-12-06T02:57:03+0530",
+ "finished": "2026-12-06T02:59:10+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/datasets.json",
+  "results/extension/progress.jsonl",
+  "results/extension/analysis.json",
+  "results/extension/receipt-2001.json.gz",
+  "results/extension/receipt-2002.json.gz",
+  "results/extension/receipt-2003.json.gz",
+  "results/extension/receipt-2004.json.gz",
+  "results/extension/receipt-2005.json.gz",
+  "results/extension/receipt-2006.json.gz",
+  "results/extension/receipt-2007.json.gz",
+  "results/extension/receipt-2008.json.gz"
+ ],
+ "receipts": 8
+}

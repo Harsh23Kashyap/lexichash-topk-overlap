@@ -1,0 +1,83 @@
+{
+ "base": "/lexichash/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "lexichash-bench"
+ ],
+ "steps": [
+  {
+   "name": "choose seed 2005",
+   "actions": [
+    {
+     "click": "[data-seed=\"2005\"]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "Seed 2005"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "compare MinHash k=12",
+   "actions": [
+    {
+     "select": [
+      "#pick-b",
+      "minhash_k12"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "MinHash k=12"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open limits",
+   "actions": [
+    {
+     "click": ".more details:nth-of-type(2) summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": ".more details:nth-of-type(2) p"
+    }
+   ]
+  }
+ ],
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 8,
+ "colorSchemes": [
+  "dark"
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ }
+}

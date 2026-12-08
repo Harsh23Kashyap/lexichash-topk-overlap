@@ -1,0 +1,250 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/datasets.json": "5d0408ad57cea6dc8c0e4b6fbfddddeac46af782c58ac338bcdf1a1f4bf717bc",
+  "results/extension/progress.jsonl": "4fb3bf27a63adfb166d44c9d1ece35f05a8327c06f25cc111e4ad501eb076f25",
+  "results/extension/analysis.json": "9e20d2488af31fc4d4b5bd3d64269d34af5ce803bba722ca1b99dbfe4e2eb30b",
+  "results/extension/receipt-2001.json.gz": "980ed84058016a7226d8561c1ab52734d349ed8b34da3b3f7105acac892c9f97",
+  "results/extension/receipt-2002.json.gz": "24d7facdcec5630a9de1fb621cc4053c072855ecb0ac416b7246c0a7e4c2a174",
+  "results/extension/receipt-2003.json.gz": "9ed904a27a47c3363a7f4872eeec01d79a300db5a7d8b33a5df0d1dc49dbb45d",
+  "results/extension/receipt-2004.json.gz": "561ee88c4cb72bcbb65cac79dc66778a9af96931c5dd5e3ed0cb806cf92f6308",
+  "results/extension/receipt-2005.json.gz": "5aef17ebb281371cc6a65d804bc2709a0c142bbe160e7dcfae151ef7e4ed7223",
+  "results/extension/receipt-2006.json.gz": "e8ec4d17ce6fa59f94724ce1e4915cce5ecd229164d55c82f445f029d7da8bd8",
+  "results/extension/receipt-2007.json.gz": "f3f450f88420d0467516ebc986fe3d42cff6d927987a9afb03939967c0b027bf",
+  "results/extension/receipt-2008.json.gz": "4e045e060e84a949e2edb79cee6bc4cb78036b7dde274ddb7e0956c6bf3e70ec",
+  "results/freeze.json": "2a5763eac2fb4c70ae4539cff3c8871b2fe0502e2acbfd5cf1076f8a4be451d3",
+  "PROTOCOL.md": "7264c0417234f192f9cd9b86672e5b24c0513059b2869e37b0f501ae43c2681c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort seeds are exactly 2001 to 2008 in order",
+   "ok": true,
+   "detail": "[2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008]"
+  },
+  {
+   "name": "no evaluation seed is a development or smoke seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no failed datasets and 8 of 8 completed",
+   "ok": true,
+   "detail": "8 of 8"
+  },
+  {
+   "name": "every receipt exited 0 without timeout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "each receipt ran its own seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "datasets.json records equal receipt stdout (plus receipt seconds)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl equals datasets.json, same order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_pairs = 1000 * 999 / 2 for every dataset",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0 < n_pos < n_pairs for every dataset",
+   "ok": true,
+   "detail": "n_pos range 3301 to 3441"
+  },
+  {
+   "name": "every method has AUC-PRC and AUC-ROC in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every AUC-PRC is above the positive rate (better than random)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tie rates lie in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: AUC-ROC(top1_tb10) >= AUC-ROC(top1) for every dataset",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recomputed primary_top10_minus_top1_prc matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.138366 ci95 0.134398 to 0.142334"
+  },
+  {
+   "name": "recomputed mechanism_top10_minus_top1_tb10_prc matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.078075 ci95 0.073947 to 0.082203"
+  },
+  {
+   "name": "recomputed mechanism_tb10_minus_top1_prc matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.060291 ci95 0.059337 to 0.061246"
+  },
+  {
+   "name": "recomputed tie_rate_lower_under_top10 matches analysis.json",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "name": "recomputed secondary_top10_minus_top1_roc matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.006826 ci95 0.005822 to 0.007830"
+  },
+  {
+   "name": "recomputed secondary_top1_minus_minhash_k12_prc matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.052522 ci95 0.043032 to 0.062012"
+  },
+  {
+   "name": "recomputed secondary_top1_minus_minhash_k12_roc matches analysis.json",
+   "ok": true,
+   "detail": "mean 0.040345 ci95 0.038046 to 0.042645"
+  },
+  {
+   "name": "discordant-pair floor: at least 7 of 8 positive for supported",
+   "ok": true,
+   "detail": "8 of 8"
+  },
+  {
+   "name": "metric definition: step-wise AP with grouped ties reproduces a hand-worked example",
+   "ok": true
+  },
+  {
+   "name": "t 0.975 quantile at 7 df verified by numerical integration",
+   "ok": true
+  },
+  {
+   "name": "every sealed file matches its freeze.json sha256",
+   "ok": true,
+   "detail": "13 of 13 match"
+  },
+  {
+   "name": "receipt input hashes equal the current scripts/config.json",
+   "ok": true
+  },
+  {
+   "name": "PROTOCOL.md names cohort 2001 to 2008 and the 0.02 target",
+   "ok": true
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two datasets",
+   "rejected": true,
+   "failed_checks": [
+    "cohort seeds are exactly 2001 to 2008 in order",
+    "progress.jsonl equals datasets.json, same order",
+    "recomputed primary_top10_minus_top1_prc matches analysis.json",
+    "recomputed mechanism_top10_minus_top1_tb10_prc matches analysis.json",
+    "recomputed mechanism_tb10_minus_top1_prc matches analysis.json",
+    "recomputed secondary_top10_minus_top1_roc matches analysis.json",
+    "recomputed secondary_top1_minus_minhash_k12_prc matches analysis.json",
+    "recomputed secondary_top1_minus_minhash_k12_roc matches analysis.json"
+   ]
+  },
+  {
+   "name": "change one AUC-PRC score by 0.001",
+   "rejected": true,
+   "failed_checks": [
+    "datasets.json records equal receipt stdout (plus receipt seconds)",
+    "progress.jsonl equals datasets.json, same order",
+    "recomputed primary_top10_minus_top1_prc matches analysis.json",
+    "recomputed mechanism_top10_minus_top1_tb10_prc matches analysis.json"
+   ]
+  },
+  {
+   "name": "drop one dataset from the cohort",
+   "rejected": true,
+   "failed_checks": [
+    "cohort seeds are exactly 2001 to 2008 in order",
+    "no failed datasets and 8 of 8 completed",
+    "progress.jsonl equals datasets.json, same order",
+    "recomputed primary_top10_minus_top1_prc matches analysis.json",
+    "recomputed mechanism_top10_minus_top1_tb10_prc matches analysis.json",
+    "recomputed mechanism_tb10_minus_top1_prc matches analysis.json",
+    "recomputed tie_rate_lower_under_top10 matches analysis.json",
+    "recomputed secondary_top10_minus_top1_roc matches analysis.json",
+    "recomputed secondary_top1_minus_minhash_k12_prc matches analysis.json",
+    "recomputed secondary_top1_minus_minhash_k12_roc matches analysis.json"
+   ]
+  },
+  {
+   "name": "replace a cohort seed with a development seed",
+   "rejected": true,
+   "failed_checks": [
+    "cohort seeds are exactly 2001 to 2008 in order",
+    "no evaluation seed is a development or smoke seed",
+    "datasets.json records equal receipt stdout (plus receipt seconds)",
+    "progress.jsonl equals datasets.json, same order"
+   ]
+  },
+  {
+   "name": "flip one ground-truth label (n_pos + 1)",
+   "rejected": true,
+   "failed_checks": [
+    "datasets.json records equal receipt stdout (plus receipt seconds)",
+    "progress.jsonl equals datasets.json, same order"
+   ]
+  },
+  {
+   "name": "swap the top1 and top10 labels in one dataset",
+   "rejected": true,
+   "failed_checks": [
+    "datasets.json records equal receipt stdout (plus receipt seconds)",
+    "progress.jsonl equals datasets.json, same order",
+    "identity: AUC-ROC(top1_tb10) >= AUC-ROC(top1) for every dataset",
+    "recomputed primary_top10_minus_top1_prc matches analysis.json",
+    "recomputed mechanism_top10_minus_top1_tb10_prc matches analysis.json",
+    "recomputed mechanism_tb10_minus_top1_prc matches analysis.json",
+    "recomputed tie_rate_lower_under_top10 matches analysis.json",
+    "recomputed secondary_top10_minus_top1_roc matches analysis.json",
+    "recomputed secondary_top1_minus_minhash_k12_prc matches analysis.json",
+    "recomputed secondary_top1_minus_minhash_k12_roc matches analysis.json"
+   ]
+  },
+  {
+   "name": "flip the reported verdict",
+   "rejected": true,
+   "failed_checks": [
+    "recomputed primary_top10_minus_top1_prc matches analysis.json"
+   ]
+  },
+  {
+   "name": "edit a receipt's raw stdout",
+   "rejected": true,
+   "failed_checks": [
+    "datasets.json records equal receipt stdout (plus receipt seconds)"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.13836599724832022,
+  "primary_ci95": [
+   0.1343976071271599,
+   0.14233438736948054
+  ],
+  "primary_verdict": "supported",
+  "primary_n_positive": 8,
+  "n_datasets": 8,
+  "mechanism_top10_minus_top1_tb10_mean": 0.07807461366068384,
+  "tie_rate_lower_under_top10": 8
+ },
+ "limits": "Per-pair scores and labels were not saved by the producer, so AUCs are taken from the receipts and not recomputed from pair-level scores; the metric definition is checked on a worked example only."
+}

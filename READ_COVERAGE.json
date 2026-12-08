@@ -1,0 +1,91 @@
+{
+ "paper": {
+  "title": "LexicHash: sequence similarity estimation via lexicographic comparison of hashes",
+  "version": "DOI 10.1093/bioinformatics/btad652, Bioinformatics 39(11) 2023; read as Europe PMC JATS XML PMC10628434",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10628434/",
+  "pdf_sha256": "",
+  "xml_sha256": "9eb9255ccf46640491e542d96429233afe13a083356ab571617177bb1fcbf09e",
+  "page_unit": "article sections of the JATS XML; the PMC and OUP PDF routes returned a bot-check page (HTTP 403 or HTML), so no PDF page count exists"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "1.1 Related work",
+  "2 Materials and methods",
+  "2.1 LexicHash",
+  "2.2 Efficient pairwise read comparison via prefix trees",
+  "3 Results",
+  "3.1 Performance comparison of LexicHash and MinHash",
+  "3.2 Runtime comparison",
+  "3.3 Comparison of LexicHash and minimizer methods",
+  "4 Discussion",
+  "Data availability"
+ ],
+ "pages_total": 12,
+ "pages_read": 12,
+ "pages_skimmed": 0,
+ "figures_total": 8,
+ "figures_inspected": [
+  "Fig. 5 (image viewed)",
+  "Fig. 6 (image viewed)",
+  "Fig. 1 caption",
+  "Fig. 2 caption",
+  "Fig. 3 caption",
+  "Fig. 4 caption",
+  "Fig. 7 caption",
+  "Fig. 8 caption"
+ ],
+ "code": {
+  "repo": "https://github.com/gcgreenberg/LexicHash",
+  "commit": "39eb919453262d8a1c8180ae4b4b26f46ab24b37",
+  "license": "none (no LICENSE file); private use only",
+  "files_read": [
+   {
+    "path": "run_module.py",
+    "lines": 55
+   },
+   {
+    "path": "LexicHash/utils/metric_utils.py",
+    "lines": 69
+   },
+   {
+    "path": "LexicHash/LexicHash.py",
+    "lines": 0
+   },
+   {
+    "path": "README.md",
+    "lines": 40
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "Supplementary data (Sections A, B, Fig. S8)",
+   "reason": "hosted on the OUP site, which blocked scripted download; not read"
+  },
+  {
+   "path": "LexicHash/LexicHash.py",
+   "reason": "only function signatures listed (grep); body to be read in the reproduction stage"
+  },
+  {
+   "path": "LexicHash/MinHash.py, LexicHash/Minimizers.py",
+   "reason": "not on the code path yet; minimizers are outside the reproduced result"
+  },
+  {
+   "path": "Section 3.2 runtime result",
+   "reason": "wall-clock timing study on 80 CPUs; not reproduced"
+  },
+  {
+   "path": "Equations in Section 2",
+   "reason": "MathML equations dropped in text extraction; definitions taken from the prose and Fig. 2 caption"
+  }
+ ],
+ "open_questions": [
+  "Paper sets the overlap threshold at alignment fraction 0.2; metric_utils.get_gt_df defaults min_theta=0.3. Which produced Figs 5 and 6?",
+  "get_gt_df_nctc subtracts 1 from read indices, but the shipped NCTC1080 ground truth starts at index 0 and the README calls it zero-based.",
+  "run_module.py defaults min_k=14 for LexicHash; the paper does not mention a minimum match length.",
+  "NCTC1080 is not reported by name in the paper; its AUC appears only as one unlabeled point in Fig. 6.",
+  "Which MinHash hash family (random seeds, k-mer canonicalization) the vanilla baseline used."
+ ]
+}

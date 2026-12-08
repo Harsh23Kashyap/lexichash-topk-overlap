@@ -1,0 +1,19 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-06T02:56:17+0530",
+ "files": {
+  "PROTOCOL.md": "7264c0417234f192f9cd9b86672e5b24c0513059b2869e37b0f501ae43c2681c",
+  "environment/pyproject.toml": "029f0e8a08ea48ac920559aed111038712e75d7736dc8ca5d018dcce46e408e1",
+  "environment/uv.lock": "c9f9d26db4a0c9a4e713b09363424c4e8663913cc13bdc9afc20708c540e5107",
+  "results/power-check.json": "a688fbd3486c66051b14eb2c9451bb2e2ae4053548c37e7117defea36d2d6d74",
+  "scripts/analyze.py": "181ae0bb9621cb317e2a76cd3ce5dc160a814e3ac34182e78b3b7ec990fa8b7f",
+  "scripts/config.json": "39f6a378637441b2c9f075410e8bb519c4eb1c23e3b1d0ba15fcaf261a42937a",
+  "scripts/run_extension.py": "e03bf8495919b8d26d94efdaecda0dcbdb0c4914a7b53fbc6810082fb1adbd9b",
+  "src/lexisim/__init__.py": "fa09c4abfd7f1306b444a215a04889c1cf353ead7e788a8b0ad01638c4110ea4",
+  "src/lexisim/pipeline.py": "590b70f5277cd7a2d14e8829916b0615983fbb5e347965db6ca27c7c0a280ab7",
+  "src/lexisim/sim.py": "db43ff6fb6af52686ea2b992e0723b68df3be718c5f26addde45690566d0a7fb",
+  "src/lexisim/sketch.py": "25935969b75dcf428625d596850817255a97668cb36421d429da37168501c9ba",
+  "tests/test_runner.py": "d78a7718715f97aa7605d9d9a88bd5f5d578262d176a4882ac3fcfdd28217b20",
+  "tests/test_sketch.py": "86818e5b78435d74de8d5b8b41f1ba1c1bae7235682ae0817cfbec1cc4c15fa0"
+ }
+}

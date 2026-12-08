@@ -1,0 +1,405 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 8 of 8 simulated datasets of 1000 reads, averaging the 10 longest LexicHash matches beat the paper's max score on AUC-PRC.",
+   "display_values": [
+    "8",
+    "1000"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Mean AUC-PRC gain 0.138, 95% interval 0.134 to 0.142, n = 8 datasets; the registered target of 0.02 was met.",
+   "display_values": [
+    "0.138",
+    "0.134",
+    "0.142",
+    "8",
+    "0.02",
+    "95%"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Mean AUC-PRC was 0.802 for the top-10 mean against 0.664 for the max on the same sketches.",
+   "display_values": [
+    "0.802",
+    "0.664",
+    "10"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Each dataset has 499,500 pairs, of which 3301 to 3441 are true overlaps, with 100 masks.",
+   "display_values": [
+    "499,500",
+    "3301",
+    "3441",
+    "100"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Breaking the max score's ties by the top-10 mean gave 0.724 mean AUC-PRC, a gain of 0.060 over the max; the top-10 mean was a further 0.078 higher (interval 0.074 to 0.082, 8 of 8).",
+   "display_values": [
+    "0.724",
+    "0.060",
+    "0.078",
+    "0.074",
+    "0.082",
+    "8"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The positive-negative tie rate was lower under the top-10 mean in 8 of 8 datasets (0.0076 against 0.0276 on average).",
+   "display_values": [
+    "8",
+    "0.0076",
+    "0.0276"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "AUC-ROC rose by 0.0068 (interval 0.0058 to 0.0078) from a max-score AUC-ROC near 0.97.",
+   "display_values": [
+    "0.0068",
+    "0.0058",
+    "0.0078",
+    "0.97"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "The paper's ordering held on fresh seeds: the max beat MinHash k=12 by 0.053 AUC-PRC (interval 0.043 to 0.062) and 0.040 AUC-ROC, 8 of 8 datasets.",
+   "display_values": [
+    "0.053",
+    "0.043",
+    "0.062",
+    "0.040",
+    "12",
+    "8"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The paper reports AUC-PRC 0.85 for LexicHash on NCTC2218 against 0.73 for MinHash k=12; our simulated data give lower absolute values.",
+   "display_values": [
+    "0.85",
+    "2218",
+    "0.73",
+    "12"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "On development seeds, LexicHash beat MinHash k=12 on AUC-PRC in 3 of 3 datasets, mean gap 0.064.",
+   "display_values": [
+    "12",
+    "3",
+    "0.064"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "An independent validator passed 26 of 26 checks and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "26",
+    "8"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "A clean rerun matched 120 of 120 compared values at 1e-9 with 0 differences.",
+   "display_values": [
+    "120",
+    "1e-9",
+    "0"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Each dataset took 14.0 to 17.9 seconds on one CPU.",
+   "display_values": [
+    "14.0",
+    "17.9"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "All reads are simulated: a random genome of 1,000,000 bases with 12% per-base error, not real PacBio reads and not DALIGNER ground truth.",
+   "display_values": [
+    "1,000,000",
+    "12%"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Not run: real NCTC reads, 1000 masks, the MinHash k grid 7 to 16, the prefix-tree search, and AUC recomputed from per-pair scores.",
+   "display_values": [
+    "1000",
+    "7",
+    "16"
+   ]
+  }
+ ],
+ "methods": [
+  "top10",
+  "top1_tb10",
+  "top1",
+  "minhash_k12",
+  "minhash_k16"
+ ],
+ "datasets": [
+  {
+   "seed": 2001,
+   "n_pairs": 499500,
+   "n_pos": 3441,
+   "seconds": 13.958,
+   "scores": {
+    "top10": {
+     "auc_prc": 0.7950403116903854,
+     "auc_roc": 0.9738482959829744,
+     "tie_rate_pos_neg": 0.00775600525422168
+    },
+    "top1_tb10": {
+     "auc_prc": 0.7160638058203977,
+     "auc_roc": 0.9737625913981173
+    },
+    "top1": {
+     "auc_prc": 0.655793064144655,
+     "auc_roc": 0.9671981319327964,
+     "tie_rate_pos_neg": 0.028072322717230005
+    },
+    "minhash_k12": {
+     "auc_prc": 0.6163154854585201,
+     "auc_roc": 0.9298237244174217
+    },
+    "minhash_k16": {
+     "auc_prc": 0.4906614196575902,
+     "auc_roc": 0.7744813861449377
+    }
+   }
+  },
+  {
+   "seed": 2002,
+   "n_pairs": 499500,
+   "n_pos": 3332,
+   "seconds": 15.212,
+   "scores": {
+    "top10": {
+     "auc_prc": 0.8032546921375932,
+     "auc_roc": 0.9723783006938769,
+     "tie_rate_pos_neg": 0.008161447291223612
+    },
+    "top1_tb10": {
+     "auc_prc": 0.7220789688492049,
+     "auc_roc": 0.9731517772375553
+    },
+    "top1": {
+     "auc_prc": 0.6631657945569049,
+     "auc_roc": 0.9674442387441748,
+     "tie_rate_pos_neg": 0.028596255338368237
+    },
+    "minhash_k12": {
+     "auc_prc": 0.6127993298601562,
+     "auc_roc": 0.9273395008831478
+    },
+    "minhash_k16": {
+     "auc_prc": 0.4925695557577331,
+     "auc_roc": 0.7773047277189523
+    }
+   }
+  },
+  {
+   "seed": 2003,
+   "n_pairs": 499500,
+   "n_pos": 3348,
+   "seconds": 16.882,
+   "scores": {
+    "top10": {
+     "auc_prc": 0.7978305593787881,
+     "auc_roc": 0.9753537306142722,
+     "tie_rate_pos_neg": 0.007520267255170945
+    },
+    "top1_tb10": {
+     "auc_prc": 0.7114274886339313,
+     "auc_roc": 0.974412101518953
+    },
+    "top1": {
+     "auc_prc": 0.6516054474226677,
+     "auc_roc": 0.9667805624439328,
+     "tie_rate_pos_neg": 0.02905171340813332
+    },
+    "minhash_k12": {
+     "auc_prc": 0.603741980311266,
+     "auc_roc": 0.9249292567547275
+    },
+    "minhash_k16": {
+     "auc_prc": 0.4767069384682156,
+     "auc_roc": 0.7692530008435964
+    }
+   }
+  },
+  {
+   "seed": 2004,
+   "n_pairs": 499500,
+   "n_pos": 3305,
+   "seconds": 17.11,
+   "scores": {
+    "top10": {
+     "auc_prc": 0.8076034515472659,
+     "auc_roc": 0.9772567145203439,
+     "tie_rate_pos_neg": 0.007091612557340483
+    },
+    "top1_tb10": {
+     "auc_prc": 0.7366070914051586,
+     "auc_roc": 0.9765121692570629
+    },
+    "top1": {
+     "auc_prc": 0.6747148052775479,
+     "auc_roc": 0.9700507838935691,
+     "tie_rate_pos_neg": 0.025633256677872314
+    },
+    "minhash_k12": {
+     "auc_prc": 0.604889171139336,
+     "auc_roc": 0.9279916966907881
+    },
+    "minhash_k16": {
+     "auc_prc": 0.4881674317118754,
+     "auc_roc": 0.7750383617513849
+    }
+   }
+  },
+  {
+   "seed": 2005,
+   "n_pairs": 499500,
+   "n_pos": 3301,
+   "seconds": 15.275,
+   "scores": {
+    "top10": {
+     "auc_prc": 0.8092783230467697,
+     "auc_roc": 0.9784338783358386,
+     "tie_rate_pos_neg": 0.00697072730660981
+    },
+    "top1_tb10": {
+     "auc_prc": 0.7296086166401556,
+     "auc_roc": 0.9777111350257454
+    },
+    "top1": {
+     "auc_prc": 0.6676561179699246,
+     "auc_roc": 0.9707734620884236,
+     "tie_rate_pos_neg": 0.02621502549079099
+    },
+    "minhash_k12": {
+     "auc_prc": 0.6232848249171979,
+     "auc_roc": 0.9287353182919578
+    },
+    "minhash_k16": {
+     "auc_prc": 0.4677489635559381,
+     "auc_roc": 0.7658189354930895
+    }
+   }
+  },
+  {
+   "seed": 2006,
+   "n_pairs": 499500,
+   "n_pos": 3414,
+   "seconds": 14.944,
+   "scores": {
+    "top10": {
+     "auc_prc": 0.8084709395674271,
+     "auc_roc": 0.9747072691945261,
+     "tie_rate_pos_neg": 0.0075584977386933365
+    },
+    "top1_tb10": {
+     "auc_prc": 0.7365541628299402,
+     "auc_roc": 0.9749480308539487
+    },
+    "top1": {
+     "auc_prc": 0.6772236629682442,
+     "auc_roc": 0.9690990289915646,
+     "tie_rate_pos_neg": 0.026299344614693618
+    },
+    "minhash_k12": {
+     "auc_prc": 0.6078236398445604,
+     "auc_roc": 0.9272122508918974
+    },
+    "minhash_k16": {
+     "auc_prc": 0.47949646681645125,
+     "auc_roc": 0.7704738684462984
+    }
+   }
+  },
+  {
+   "seed": 2007,
+   "n_pairs": 499500,
+   "n_pos": 3359,
+   "seconds": 17.869,
+   "scores": {
+    "top10": {
+     "auc_prc": 0.7939839250382273,
+     "auc_roc": 0.9724109414178186,
+     "tie_rate_pos_neg": 0.007929748389316137
+    },
+    "top1_tb10": {
+     "auc_prc": 0.7160676097872254,
+     "auc_roc": 0.9727586512405035
+    },
+    "top1": {
+     "auc_prc": 0.6565668854981033,
+     "auc_roc": 0.9661515867647511,
+     "tie_rate_pos_neg": 0.029163725706452235
+    },
+    "minhash_k12": {
+     "auc_prc": 0.6113520056463176,
+     "auc_roc": 0.931194300270998
+    },
+    "minhash_k16": {
+     "auc_prc": 0.4828538034110495,
+     "auc_roc": 0.7722447092266927
+    }
+   }
+  },
+  {
+   "seed": 2008,
+   "n_pairs": 499500,
+   "n_pos": 3381,
+   "seconds": 15.894,
+   "scores": {
+    "top10": {
+     "auc_prc": 0.8014448048196409,
+     "auc_roc": 0.9749686439106927,
+     "tie_rate_pos_neg": 0.007443166940764936
+    },
+    "top1_tb10": {
+     "auc_prc": 0.723902353974613,
+     "auc_roc": 0.974053579035755
+    },
+    "top1": {
+     "auc_prc": 0.663253251401488,
+     "auc_roc": 0.9672550317224526,
+     "tie_rate_pos_neg": 0.027416439052990536
+    },
+    "minhash_k12": {
+     "auc_prc": 0.6095965892287907,
+     "auc_roc": 0.9247631985785408
+    },
+    "minhash_k16": {
+     "auc_prc": 0.4824572492222297,
+     "auc_roc": 0.7706383428503305
+    }
+   }
+  }
+ ],
+ "dataset_claim_ids": [
+  "C3",
+  "C4",
+  "C6",
+  "C13"
+ ],
+ "data_sha256": "c96e25a6fa53ab5091bd74aeaba74f94df5406d26be42d8e3c9f871e34c87175"
+}
